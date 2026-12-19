@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internships | Tarang Learning Collective</title>
+  <meta name="description" content="Search and filter open internships at Tarang Learning Collective.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to internships</a>
+
+  <header class="site-header">
+    <p class="org">Tarang Learning Collective</p>
+    <h1>Internships</h1>
+    <p class="lead">Remote, hybrid and on-site roles for students. Search by role or skill.</p>
+  </header>
+
+  <main>
+    <!-- The form never submits: JavaScript filters as you type. role="search" names the landmark. -->
+    <form class="filters" role="search" aria-label="Filter internships" novalidate>
+      <div class="field">
+        <label for="q">Search by role or skill</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. SQL, Figma, writer">
+      </div>
+      <div class="field">
+        <label for="domain">Domain</label>
+        <select id="domain" name="domain">
+          <option value="all">All domains</option>
+          <!-- app.js adds one option per domain -->
+        </select>
+      </div>
+      <fieldset class="field">
+        <legend>Work mode</legend>
+        <div class="radios">
+          <div class="radio"><input type="radio" id="mode-all" name="mode" value="all" checked><label for="mode-all">Any</label></div>
+          <div class="radio"><input type="radio" id="mode-remote" name="mode" value="Remote"><label for="mode-remote">Remote</label></div>
+          <div class="radio"><input type="radio" id="mode-hybrid" name="mode" value="Hybrid"><label for="mode-hybrid">Hybrid</label></div>
+          <div class="radio"><input type="radio" id="mode-onsite" name="mode" value="On-site"><label for="mode-onsite">On-site</label></div>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- aria-live reads the new count after each filter change, e.g. "6 internships". -->
+    <p id="count" class="count" aria-live="polite"></p>
+
+    <section id="results" aria-labelledby="results-heading" tabindex="-1">
+      <h2 id="results-heading" class="visually-hidden">Results</h2>
+      <div id="state" class="state" hidden></div>
+      <ul id="list" class="cards"></ul>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <li class="card">
+      <h3 class="card-title"></h3>
+      <p class="card-meta"><span class="domain"></span> &middot; <span class="mode"></span> &middot; <span class="location"></span></p>
+      <ul class="chips" aria-label="Skills"></ul>
+      <p class="card-facts"><span class="openings"></span> &middot; Apply by <time class="apply-by"></time></p>
+      <button type="button" class="details-btn">View details</button>
+    </li>
+  </template>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <div class="dialog-body">
+      <h2 id="details-title"></h2>
+      <p class="dialog-sub"></p>
+      <p class="dialog-summary"></p>
+      <dl class="dialog-facts"></dl>
+      <ul class="chips" id="details-skills" aria-label="Skills"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="close-btn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer"><p>Fictional organisation and data for an EdVyro practice task.</p></footer>
+
+  <script src="filter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
