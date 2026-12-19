@@ -3,7 +3,7 @@
 A responsive, accessible internship board for a fictional organisation (Tarang Learning Collective), built with HTML, CSS and plain JavaScript. No framework and no build step.
 
 ## Live demo
-- URL: https://nikitajadhav0826-jpg.github.io/internship-board/  *(replace after deploying with GitHub Pages)*
+- URL: https://nikitajadhav0826-jpg.github.io/intship-board/  *(replace after deploying with GitHub Pages)*
 
 ## What it does
 - Shows 24 internship cards rendered from `data/internships.json` (IDs INT-101 to INT-124 kept; the 5 official seed records are unchanged)
